@@ -1,0 +1,281 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Gaegu',cursive;
+background:
+linear-gradient(
+180deg,
+#ffdce8 0%,
+#ffeef7 20%,
+#f7e4ff 45%,
+#e8f3ff 75%,
+#d7ebff 100%
+);
+overflow-x:hidden;
+position:relative;
+min-height:100vh;
+color:#b67ca8;
+}
+
+/* dreamy overlay */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 30%),
+radial-gradient(circle at 80% 30%, rgba(255,220,240,.25), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(220,240,255,.2), transparent 30%);
+pointer-events:none;
+z-index:-1;
+}
+
+.wrapper{
+width:95%;
+max-width:1400px;
+margin:auto;
+padding:20px;
+}
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.banner{
+width:100%;
+max-width:1100px;
+border-radius:20px;
+object-fit:contain;
+box-shadow:
+0 0 20px rgba(255,182,193,.4),
+0 0 40px rgba(173,216,230,.2);
+}
+
+.navbar{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:15px;
+flex-wrap:wrap;
+}
+
+.navbar a{
+font-family:'Baloo 2',cursive;
+padding:12px 20px;
+border-radius:12px;
+text-decoration:none;
+background:
+linear-gradient(
+180deg,
+#fff7fb,
+#ffe2ef
+);
+color:#ff6ea8;
+font-size:20px;
+box-shadow:
+0 0 12px rgba(255,182,193,.25);
+transition:.25s;
+}
+
+.navbar a:hover{
+transform:translateY(-3px);
+background:
+linear-gradient(
+180deg,
+#ffe4f2,
+#dff0ff
+);
+}
+
+.main-grid{
+display:grid;
+grid-template-columns:1fr 2fr 1fr;
+gap:25px;
+}
+
+.column{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.box{
+background:
+linear-gradient(
+180deg,
+rgba(255,245,250,.88),
+rgba(238,247,255,.82)
+);
+border:3px solid rgba(255,214,236,.8);
+padding:20px;
+border-radius:20px;
+position:relative;
+box-shadow:
+0 0 15px rgba(255,182,193,.15);
+}
+
+.box::before{
+content:"";
+position:absolute;
+inset:6px;
+border:2px dashed rgba(255,192,203,.35);
+border-radius:15px;
+pointer-events:none;
+}
+
+h2,h3{
+font-family:'Baloo 2',cursive;
+color:#ff72b2;
+margin-bottom:12px;
+}
+
+p{
+font-size:20px;
+line-height:1.5;
+color:#9b76b6;
+}
+
+.profile-pic{
+width:100%;
+border-radius:15px;
+margin-bottom:10px;
+object-fit:contain;
+}
+
+.menu-item{
+padding:14px;
+margin-bottom:12px;
+border-radius:12px;
+background:
+linear-gradient(
+90deg,
+rgba(255,220,235,.7),
+rgba(218,238,255,.65)
+);
+font-size:22px;
+color:#ff69a6;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+align-items:start;
+}
+
+.gallery img{
+width:100%;
+height:auto;
+object-fit:contain;
+border-radius:15px;
+box-shadow:
+0 0 15px rgba(255,182,193,.25);
+background:white;
+padding:6px;
+}
+
+.order-box a{
+text-decoration:none;
+font-size:20px;
+font-weight:bold;
+color:#7eaaff;
+}
+
+/* sakura rain */
+.petal{
+position:fixed;
+top:-40px;
+width:24px;
+height:24px;
+pointer-events:none;
+z-index:999;
+
+background:
+radial-gradient(circle at center,
+#fff 0%,
+#ffe7f1 40%,
+#ffc8df 100%);
+
+border-radius:50% 50% 50% 0;
+transform:rotate(45deg);
+
+box-shadow:
+12px 0 0 #ffd6e8,
+-12px 0 0 #ffd6e8,
+0 12px 0 #ffd6e8,
+0 -12px 0 #ffd6e8,
+0 0 14px rgba(255,255,255,.9);
+
+animation:fall linear forwards;
+}
+
+/* lotus click effect */
+.click-sakura{
+position:fixed;
+width:8px;
+height:8px;
+pointer-events:none;
+z-index:9999;
+opacity:0;
+border-radius:50%;
+
+background:
+radial-gradient(circle at center,
+rgba(255,255,255,.95) 0%,
+rgba(255,255,255,.65) 30%,
+transparent 50%);
+
+/* mini sakura petals */
+box-shadow:
+0 -5px 0 rgba(255,255,255,.65),
+4px -2px 0 rgba(255,245,252,.58),
+3px 4px 0 rgba(245,245,255,.52),
+-3px 4px 0 rgba(255,245,252,.58),
+-4px -2px 0 rgba(255,255,255,.65),
+
+/* tiny glow */
+0 0 8px rgba(255,255,255,.95),
+0 0 14px rgba(255,240,250,.65),
+0 0 20px rgba(255,255,255,.35);
+
+backdrop-filter:blur(1px);
+
+animation:burstSakura 1s ease-out forwards;
+}
+
+@keyframes burstSakura{
+0%{
+transform:translate(0,0) scale(0.2) rotate(0deg);
+opacity:0;
+}
+
+20%{
+transform:translate(0,-10px) scale(1.6) rotate(20deg);
+opacity:1;
+}
+
+50%{
+transform:
+translate(calc(var(--x) * 0.5), calc(var(--y) * 0.5))
+scale(1.15)
+rotate(calc(var(--r) * 0.5));
+opacity:.95;
+}
+
+100%{
+transform:
+translate(var(--x), var(--y))
+scale(0.2)
+rotate(var(--r));
+opacity:0;
+}
+}
